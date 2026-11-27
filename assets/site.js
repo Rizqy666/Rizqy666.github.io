@@ -1,4 +1,31 @@
 (() => {
+  const root = document.documentElement;
+  const toggle = document.querySelector('[data-theme-toggle]');
+  if (!toggle) return;
+
+  const read = () => {
+    try { return localStorage.getItem('subkata-theme'); } catch { return null; }
+  };
+  const write = (value) => {
+    try { localStorage.setItem('subkata-theme', value); } catch { /* abaikan */ }
+  };
+  const apply = (theme) => {
+    root.dataset.theme = theme;
+    const light = theme === 'light';
+    toggle.textContent = light ? '☀️ Terang' : '🌙 Gelap';
+    toggle.setAttribute('aria-pressed', String(light));
+    toggle.setAttribute('aria-label', light ? 'Ganti ke tema gelap' : 'Ganti ke tema terang');
+  };
+
+  apply(read() === 'light' ? 'light' : 'dark');
+  toggle.addEventListener('click', () => {
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    apply(next);
+    write(next);
+  });
+})();
+
+(() => {
   const stage = document.querySelector('.stage');
   const caption = document.getElementById('caption');
   const langLabel = document.getElementById('lang-label');
