@@ -1,0 +1,34 @@
+# SubKata
+
+> Subtitle realtime 100% lokal untuk OBS, Streamlabs, dan TikTok Live Studio. Mic dan audio browser ditangkap bareng, lalu diubah jadi teks di komputer sendiri tanpa server atau watermark.
+
+- Situs resmi: https://rizqy666.github.io/
+- Repo source: https://github.com/Rizqy666/subKata
+- Lisensi: https://github.com/Rizqy666/subKata/blob/main/LICENSE
+- Riwayat versi: https://github.com/Rizqy666/subKata/blob/main/CHANGELOG.md
+- Versi terbaru: v0.8.1
+
+## Cara pakai singkat
+
+1. Jalankan `start.bat` sekali untuk install dependensi dan unduh model.
+2. Buka panel lokal di `http://127.0.0.1:8787`.
+3. Di OBS/Streamlabs/TikTok Live Studio, tambah Browser Source dengan URL `http://127.0.0.1:8787/overlay`, background transparan, 1920x1080.
+
+## Fitur utama
+
+- Whisper CPU int8 dengan VAD dan overlap window untuk mic + WASAPI loopback.
+- Source language dan target language; English memakai Whisper-native, bahasa lain memakai NLLB-200 distilled 600M CT2 int8 lokal.
+- Fallback ke teks sumber plus satu peringatan bila model NLLB belum tersedia.
+- Reaksi emoji opsional dan penanda `♪ Musik ♪` saat hanya ada musik.
+- 19 preset tampilan dan 18 efek animasi.
+- Stream Desk: hingga 24 pad, 9 per halaman, hotkey global Win32, aksi test/toggle/music/reset/clear/looks/sound/launch/url/keys.
+- Ikon pad SK + nomor urut secara default; ikon PNG/GIF khusus bisa diunggah lokal.
+- Rekam audio `.wav` dan ekspor `.srt`/`.txt` sinkron.
+- Panel satu halaman; tanpa scroll halaman, daftar efek scroll di kotaknya sendiri.
+
+## Batasan
+
+- Target mesin: Windows, Ryzen 5 8500G, RAM 8 GB, tanpa GPU.
+- Profil model: tiny, base, small, medium; medium berat untuk RAM 8 GB.
+- Tidak menjanjikan akurasi 100%; kualitas sangat dipengaruhi mic dan kondisi audio.
+- Lisensi komersial mengizinkan penggunaan komersial, tetapi menjual ulang/SaaS membutuhkan izin tertulis.

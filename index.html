@@ -34,8 +34,11 @@
     </a>
     <nav class="nav" aria-label="Navigasi utama">
       <a href="#fitur">Fitur</a>
+      <a href="#cara-kerja">Cara kerja</a>
+      <a href="#performa">Performa</a>
       <a href="#pad">Stream Pad</a>
       <a href="#cara">Cara pasang</a>
+      <a href="#faq">FAQ</a>
       <a href="#lisensi">Lisensi</a>
     </nav>
     <a class="masthead-cta" href="https://github.com/Rizqy666/subKata">Repo GitHub</a>
@@ -44,6 +47,12 @@
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
+        <div class="version-strip" aria-label="Informasi versi">
+          <span>v0.8.1</span>
+          <span>lokal</span>
+          <span>faster-whisper int8</span>
+          <span>FastAPI :8787</span>
+        </div>
         <h1 id="hero-title">Suara kamu jadi teks, langsung di layar.</h1>
         <p class="lede">Mic dan audio browser ditangkap bareng, lalu diubah jadi subtitle di komputer sendiri. Nggak perlu server, nggak ada watermark, nggak ada data yang keluar.</p>
         <div class="actions">
@@ -51,9 +60,15 @@
           <a class="btn btn-line" href="#fitur">Jelajahi fitur</a>
         </div>
         <p class="fineprint">Windows · jalan offline setelah install · OBS, Streamlabs, TikTok Live Studio</p>
+        <div class="hero-stats" aria-label="Ringkasan singkat">
+          <div><b>100%</b><span>proses di komputer sendiri</span></div>
+          <div><b>2</b><span>mic + speaker sekaligus</span></div>
+          <div><b>0</b><span>watermark di overlay</span></div>
+          <div><b>24</b><span>pad maksimal, 9 per halaman</span></div>
+        </div>
       </div>
 
-      <div class="stage" aria-label="Pratinjau subtitle SubKata">
+      <div class="stage" data-style="neon" aria-label="Pratinjau subtitle SubKata">
         <div class="stage-bar">
           <span class="live"><i aria-hidden="true"></i> LIVE</span>
           <span class="stage-url">127.0.0.1:8787/overlay</span>
@@ -64,6 +79,12 @@
         <div class="stage-foot">
           <span id="lang-label">ID → ID</span>
           <span class="stage-emoji" id="emoji-label">😂</span>
+        </div>
+        <div class="stage-controls" role="group" aria-label="Coba gaya dan bahasa pratinjau">
+          <button type="button" class="active" data-demo-style="neon" aria-pressed="true">Neon Show</button>
+          <button type="button" data-demo-style="komik" aria-pressed="false">Komik</button>
+          <button type="button" class="active" data-demo-lang="id" aria-pressed="true">ID</button>
+          <button type="button" data-demo-lang="en" aria-pressed="false">EN</button>
         </div>
       </div>
     </section>
@@ -82,11 +103,11 @@
       <ul class="features">
         <li class="feature">
           <svg class="icon" aria-hidden="true"><use href="#i-wave"/></svg>
-          <div><h3>Subtitle realtime dari mic + browser</h3><p>Whisper CPU dengan VAD dan jendela audio bertumpang tindih. Kata yang terpotong dibaca ulang, duplikatnya dibuang, jadi teks lebih bersih.</p></div>
+          <div><h3>Subtitle realtime mic + browser <span class="tag">INTI</span></h3><p>Whisper CPU dengan VAD dan jendela audio bertumpang tindih. Kata yang terpotong dibaca ulang, duplikatnya dibuang, jadi teks lebih bersih.</p></div>
         </li>
         <li class="feature">
           <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>
-          <div><h3>30+ bahasa, tetap di komputer</h3><p>English pakai Whisper-native, bahasa lain lewat NLLB int8 lokal. Pilih bahasa sumber, lalu pilih bahasa tujuan. Kalau model belum unduh, teks asli tetap tampil.</p></div>
+          <div><h3>30+ bahasa, tetap lokal <span class="tag mint">NLLB</span></h3><p>English pakai Whisper-native, bahasa lain lewat NLLB int8 lokal. Pilih bahasa sumber, lalu pilih bahasa tujuan. Kalau model belum unduh, teks asli tetap tampil.</p></div>
         </li>
         <li class="feature">
           <svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>
@@ -94,27 +115,64 @@
         </li>
         <li class="feature">
           <svg class="icon" aria-hidden="true"><use href="#i-keys"/></svg>
-          <div><h3>Stream Desk buat jalan cepat</h3><p>Hotkey global tetap bekerja walau game atau OBS yang fokus. Tiap pad bisa menyalakan mesin, mengubah gaya, memutar suara, membuka aplikasi/URL, atau menekan tombol.</p></div>
+          <div><h3>Stream Desk + hotkey global <span class="tag">v0.7</span></h3><p>Hotkey Win32 tetap bekerja walau game atau OBS yang fokus. Tiap pad bisa menyalakan mesin, mengubah gaya, memutar suara, membuka aplikasi/URL, atau menekan tombol.</p></div>
         </li>
         <li class="feature">
           <svg class="icon" aria-hidden="true"><use href="#i-music"/></svg>
-          <div><h3>Reaksi emoji dan penanda musik</h3><p>“Haha”, “wah”, “mantap”, dan “bravo” berubah jadi emoji. Saat cuma ada musik, overlay menampilkan ♪ Musik ♪ daripada teks karangan.</p></div>
+          <div><h3>Emoji dan penanda musik</h3><p>“Haha”, “wah”, “mantap”, dan “bravo” berubah jadi emoji. Saat cuma ada musik, overlay menampilkan ♪ Musik ♪ daripada teks karangan.</p></div>
         </li>
         <li class="feature">
           <svg class="icon" aria-hidden="true"><use href="#i-record"/></svg>
-          <div><h3>Rekam dan ekspor</h3><p>Simpan audio ".wav" dan ekspor ".srt"/".txt" yang sinkron dengan waktu rekaman. Pratinjau dan OBS dapat caption yang sama lewat WebSocket lokal.</p></div>
+          <div><h3>Rekam dan ekspor</h3><p>Simpan audio “.wav” dan ekspor “.srt”/“.txt” yang sinkron dengan waktu rekaman. Pratinjau dan OBS dapat caption yang sama lewat WebSocket lokal.</p></div>
         </li>
         <li class="feature">
           <svg class="icon" aria-hidden="true"><use href="#i-chip"/></svg>
-          <div><h3>Ringan di CPU</h3><p>Model int8, tanpa GPU, tanpa dependency berat. Dirancang untuk mesin Ryzen 5 8500G dengan RAM 8 GB.</p></div>
+          <div><h3>Ringan di CPU <span class="tag mint">INT8</span></h3><p>Model kuantized, tanpa GPU, tanpa dependency berat. Dirancang untuk mesin Ryzen 5 8500G dengan RAM 8 GB.</p></div>
         </li>
       </ul>
     </section>
 
+    <section class="section wrap" id="cara-kerja" aria-labelledby="cara-kerja-title">
+      <div class="section-head">
+        <h2 id="cara-kerja-title">Dari suara ke OBS, empat langkah.</h2>
+        <p>Semua jalur ini berhenti di komputer kamu. Nggak ada upload, nggak ada akun, nggak ada API cloud.</p>
+      </div>
+      <ol class="flow">
+        <li class="flow-step"><span>01 / TANGKAP</span><h3>Mic + speaker</h3><p>WASAPI loopback mengambil suara browser/speaker bareng mic, jadi subtitle tetap kebaca walau kamu sedang nonton video atau main game.</p></li>
+        <li class="flow-step"><span>02 / DENGAR</span><h3>VAD + Whisper</h3><p>Silero VAD memotong bagian hening supaya model nggak mengarang. Jendela audio bertumpang tindih menjaga kata yang terpotong di batas potongan.</p></li>
+        <li class="flow-step"><span>03 / TERJEMAHKAN</span><h3>NLLB saat dibutuhkan</h3><p>Target English memakai kemampuan translate asli Whisper. Bahasa lain lewat NLLB-200 distilled 600M CT2 int8 yang diunduh sekali ke cache lokal.</p></li>
+        <li class="flow-step"><span>04 / TAMPIL</span><h3>WebSocket ke overlay</h3><p>Hasil yang sama dikirim ke pratinjau panel dan Browser Source. Overlay transparan, jadi tinggal ditaruh di atas video.</p></li>
+      </ol>
+    </section>
+
+    <section class="section wrap" id="performa" aria-labelledby="performa-title">
+      <div class="section-head">
+        <h2 id="performa-title">Ringan di CPU, jelas pilihannya.</h2>
+        <p>SubKata nggak mengejar angka benchmark yang bombastis. Yang dijaga: model int8, beban rendah, dan profil yang bisa disesuaikan dengan mesin kamu.</p>
+      </div>
+      <div class="stat-grid">
+        <div class="stat"><b>int8</b><span>model kuantized, CPU saja</span></div>
+        <div class="stat"><b>8 GB</b><span>RAM yang jadi patokan</span></div>
+        <div class="stat"><b>4</b><span>profil, dari tiny sampai medium</span></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Profil</th><th>Model</th><th>Beam</th><th>Jendela audio</th><th>Cocok untuk</th></tr></thead>
+          <tbody>
+            <tr><td>Cepat</td><td>tiny</td><td>1</td><td>1,4 dtk</td><td>Paling ringan, delay paling kecil</td></tr>
+            <tr><td>Seimbang</td><td>base</td><td>5</td><td>2,0 dtk</td><td>Default, aman untuk harian</td></tr>
+            <tr><td>Akurat</td><td>small</td><td>5</td><td>2,4 dtk</td><td>Lebih teliti, masih realtime</td></tr>
+            <tr><td>Medium</td><td>medium</td><td>10</td><td>—</td><td>Opsional; berat untuk RAM 8 GB</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-hint">Gain mic juga ikut mempengaruhi transkrip, bukan cuma file rekaman. Kata kunci/nama bisa diisi supaya istilah sering salah dikenal dibaca lebih tepat.</p>
+    </section>
+
     <section class="section wrap pad-section" id="pad" aria-labelledby="pad-title">
       <div class="pad-copy">
-        <h2 id="pad-title">Stream Pad: sembilan kotak, selalu di atas.</h2>
-        <p>Jendela kecil yang nggak ketutup game. Satu halaman isi sembilan kotak; kalau pad kamu lebih dari sembilan, tinggal geser pakai ‹ ›.</p>
+        <h2 id="pad-title">Stream Pad: sembilan kotak, selalu di atas. <span class="tag">v0.8</span></h2>
+        <p>Jendela kecil yang nggak ketutup game. Satu halaman isi sembilan kotak; kalau pad kamu lebih dari sembilan, tinggal geser pakai ‹ ›. Defaultnya cuma 1 pad, bisa ditambah sampai 24.</p>
         <p>Kotak kosong otomatis memakai ikon SK dengan nomor urut. Mau ikon sendiri? Unggah PNG atau GIF dari Stream Desk, dan pad langsung berubah.</p>
         <a class="text-link" href="https://github.com/Rizqy666/subKata#stream-desk-hotkey-global--stream-pad">Baca detail Stream Desk</a>
       </div>
@@ -133,23 +191,123 @@
         </div>
         <div class="pad-demo-foot">Selalu di atas · ikon bisa diganti</div>
       </div>
+      <div class="table-wrap pad-actions">
+        <table>
+          <thead><tr><th>Aksi pad</th><th>Yang terjadi</th></tr></thead>
+          <tbody>
+            <tr><td>test</td><td>Kirim caption contoh ke pratinjau dan OBS tanpa menyalakan mic.</td></tr>
+            <tr><td>toggle</td><td>Nyalakan atau matikan mesin transkrip.</td></tr>
+            <tr><td>music</td><td>Tampilkan penanda ♪ Musik ♪ di overlay.</td></tr>
+            <tr><td>reset / clear</td><td>Kembalikan kondisi awal atau hapus teks yang sedang tampil.</td></tr>
+            <tr><td>looks</td><td>Ganti preset tampilan/efek sesuai target pad.</td></tr>
+            <tr><td>sound</td><td>Putar file audio lokal yang sudah diunggah ke Stream Desk.</td></tr>
+            <tr><td>launch</td><td>Buka aplikasi atau file dari kolom target.</td></tr>
+            <tr><td>url</td><td>Buka URL dari kolom target di browser default.</td></tr>
+            <tr><td>keys</td><td>Kirim penekanan tombol ke aplikasi yang sedang fokus.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-hint">Slot tanpa hotkey dilewati. Konflik hotkey ditandai garis putus-putus tapi tetap bisa diklik.</p>
+    </section>
+
+    <section class="section wrap" id="bandingkan" aria-labelledby="bandingkan-title">
+      <div class="section-head">
+        <h2 id="bandingkan-title">Perbandingan yang jujur.</h2>
+        <p>Gambaran umum supaya kamu tahu di mana SubKata berada. Bukan benchmark produk tertentu — tetap cek detail masing-masing sebelum memutuskan.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Aspek</th><th>SubKata</th><th>Caption cloud</th><th>Plugin pihak ketiga</th></tr></thead>
+          <tbody>
+            <tr><td>Tempat proses</td><td>Di komputer kamu</td><td>Di server penyedia</td><td>Bisa lokal atau tergantung plugin</td></tr>
+            <tr><td>Internet saat live</td><td>Tidak perlu setelah install</td><td>Wajib</td><td>Tergantung implementasi</td></tr>
+            <tr><td>Sumber audio</td><td>Mic + browser bareng</td><td>Biasanya upload/satu sumber</td><td>Tergantung plugin</td></tr>
+            <tr><td>Watermark</td><td>Tidak ada</td><td>Sering ada di paket gratis</td><td>Tergantung lisensi</td></tr>
+            <tr><td>Hotkey saat game fokus</td><td>Ada, via RegisterHotKey Win32</td><td>Jarang</td><td>Tergantung plugin</td></tr>
+            <tr><td>Model bahasa</td><td>Unduh sekali, cache lokal</td><td>Langganan/paket cloud</td><td>Tergantung plugin</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section class="section wrap" id="cara" aria-labelledby="cara-title">
       <div class="section-head">
-        <h2 id="cara-title">Pasangnya tiga langkah</h2>
+        <h2 id="cara-title">Pasangnya tiga langkah.</h2>
         <p>Install sekali. Setelah itu panel dan overlay jalan dari localhost saja.</p>
       </div>
       <ol class="steps">
-        <li><span class="step-no">1</span><div><h3>Jalankan start.bat</h3><p>Dependensi dan model Whisper diunduh sekali saat install pertama. Setelah itu aplikasi bisa dipakai tanpa internet.</p></div></li>
-        <li><span class="step-no">2</span><div><h3>Buka panel di 127.0.0.1:8787</h3><p>Pilih sumber audio, bahasa, gaya, dan hotkey dari satu halaman. Klik <b>Test realtime</b> buat lihat hasilnya sebelum siaran.</p></div></li>
+        <li><span class="step-no">1</span><div><h3>Jalankan start.bat</h3><p>Dependensi dan model Whisper diunduh sekali saat install pertama. Setelah itu aplikasi bisa dipakai tanpa internet. Kalau port 8787 dipakai server lama, start.bat akan berhenti dengan pesan jelas.</p></div></li>
+        <li><span class="step-no">2</span><div><h3>Buka panel di 127.0.0.1:8787</h3><p>Pilih sumber audio, bahasa sumber, bahasa tujuan, gaya, dan hotkey dari satu halaman. Klik <b>Test realtime</b> buat lihat hasilnya sebelum siaran.</p></div></li>
         <li><span class="step-no">3</span><div><h3>Tambah Browser Source di OBS</h3><p>Isi URL dengan <code>http://127.0.0.1:8787/overlay</code>, biarkan background transparan, dan ukuran 1920×1080. Selesai.</p></div></li>
+      </ol>
+      <p class="warning"><b>Catatan penting:</b> pakai URL overlay yang polos. <code>?demo=1</code> cuma untuk pratinjau di panel, dan <code>?test=1</code> bisa menimpa musik dengan sampel — jangan dipakai di Browser Source saat live.</p>
+    </section>
+
+    <section class="section wrap" id="rilis" aria-labelledby="rilis-title">
+      <div class="section-head">
+        <h2 id="rilis-title">Yang berubah tiap versi.</h2>
+        <p>Riwayat singkat dari fondasi sampai versi yang sekarang dipakai.</p>
+      </div>
+      <ol class="release-list">
+        <li><span>v0.8.1</span><p>Kartu pad Stream Desk lebar tetap, jadi kartu pertama nggak melebar penuh saat baru ada 1 pad.</p></li>
+        <li><span>v0.8.0</span><p>Slot pad kosong lebih ringkas, ikon SK + nomor otomatis, unggah ikon PNG/GIF lokal, dan daftar hotkey kosong benar-benar dihormati.</p></li>
+        <li><span>v0.7.0</span><p>Stream Pad dengan ikon jendela konsisten, aksi buka aplikasi/URL/tekan tombol, field target, dan repo publik berlisensi komersial.</p></li>
+        <li><span>v0.6.0</span><p>Stream Desk terpisah, hotkey global Win32, tiga gaya baru, dan perbaikan tumpang tindih teks dengan ticker pratinjau.</p></li>
+        <li><span>v0.5.0</span><p>Panel satu layar, source/target language lokal via NLLB, reaksi emoji, penanda musik, dan cache model lokal.</p></li>
+        <li><span>v0.4.0</span><p>Fondasi: FastAPI localhost, overlay transparan, Whisper CPU int8 untuk mic + audio browser, dan panel kontrol.</p></li>
       </ol>
     </section>
 
-    <section class="cta wrap" id="lisensi">
+    <section class="section wrap" id="faq" aria-labelledby="faq-title">
+      <div class="section-head">
+        <h2 id="faq-title">Pertanyaan yang sering diajukan.</h2>
+        <p>Yang paling sering ditanyakan sebelum orang pakai SubKata untuk siaran.</p>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Apakah SubKata butuh internet saat siaran?</summary>
+          <p>Tidak. Internet hanya dipakai sekali saat install dependensi dan mengunduh model. Setelah itu panel dan overlay jalan dari <code>127.0.0.1</code> saja.</p>
+        </details>
+        <details>
+          <summary>Apakah audio atau teks dikirim ke server?</summary>
+          <p>Tidak. Semua proses berjalan di komputer kamu. Tidak ada akun, tidak ada cloud, tidak ada pelacakan.</p>
+        </details>
+        <details>
+          <summary>Kenapa muncul “♪ Musik ♪” daripada teks?</summary>
+          <p>VAD mendeteksi bagian yang cuma berisi musik. Supaya Whisper nggak mengarang kalimat, overlay menampilkan penanda musik sebagai gantinya.</p>
+        </details>
+        <details>
+          <summary>Bahasa apa yang didukung?</summary>
+          <p>English memakai kemampuan translate asli Whisper. Bahasa lain memakai NLLB-200 distilled 600M CT2 int8 lokal. Pilih bahasa sumber dan bahasa tujuan di panel.</p>
+        </details>
+        <details>
+          <summary>Kalau model NLLB belum diunduh, apa yang terjadi?</summary>
+          <p>SubKata menampilkan teks sumber apa adanya dan memberi satu peringatan. Overlay tetap jalan, jadi siaran nggak berhenti.</p>
+        </details>
+        <details>
+          <summary>Apakah hotkey tetap jalan saat game atau OBS fokus?</summary>
+          <p>Ya. Hotkey global memakai <code>RegisterHotKey</code> Win32 lewat <code>ctypes</code>, jadi tetap merespons walau jendela lain yang aktif.</p>
+        </details>
+        <details>
+          <summary>Berapa banyak pad yang bisa dibuat?</summary>
+          <p>Defaultnya 1 pad. Kamu bisa menambah sampai 24 pad. Stream Pad menampilkan 9 kotak per halaman dan dipindah dengan tombol ‹ ›.</p>
+        </details>
+        <details>
+          <summary>Boleh dipakai untuk konten berbayar?</summary>
+          <p>Boleh. Lisensi komersial mengizinkan penggunaan untuk konten berbayar, klien, dan organisasi. Yang tidak boleh: menjual ulang, menyublicensasikan, atau menjadikannya SaaS tanpa izin tertulis.</p>
+        </details>
+      </div>
+    </section>
+
+    <aside class="note wrap" aria-label="Catatan dari pembuat">
+      <span class="tag mint">CATATAN JUJUR</span>
+      <p><b>SubKata nggak janji transkrip 100% sempurna.</b> Model lokal punya batas, terutama kalau mic jelek atau suara bertabrakan. Yang aku jaga mati-matian: audio nggak keluar dari komputer, overlay tetap bersih tanpa watermark, dan panelnya nggak bikin pusing pas lagi live.</p>
+    </aside>
+
+    <section class="cta wrap" id="lisensi" aria-labelledby="lisensi-title">
       <div>
-        <h2>Mau dipakai buat siaran berbayar? Boleh.</h2>
+        <p class="version-line">Versi terbaru · v0.8.1 · lokal · gratis untuk dipakai</p>
+        <h2 id="lisensi-title">Mau dipakai buat siaran berbayar? Boleh.</h2>
         <p>Lisensi komersial SubKata mengizinkan penggunaan untuk konten berbayar, klien, dan organisasi. Yang nggak boleh: menjual ulang atau menyublicensasikan perangkat lunaknya.</p>
       </div>
       <div class="actions">
@@ -164,6 +322,9 @@
     <p>Subtitle realtime yang tinggal di komputer kamu.</p>
     <nav aria-label="Tautan kaki halaman">
       <a href="https://github.com/Rizqy666/subKata">GitHub</a>
+      <a href="https://github.com/Rizqy666/subKata/blob/main/CHANGELOG.md">Riwayat versi</a>
+      <a href="llms.txt">llms.txt</a>
+      <a href="sitemap.xml">Sitemap</a>
       <a href="http://127.0.0.1:8787">Panel lokal</a>
       <a href="http://127.0.0.1:8787/overlay">Overlay</a>
     </nav>
