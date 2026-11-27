@@ -49,18 +49,18 @@
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
         <div class="version-strip" aria-label="Informasi versi">
-          <span>v0.8.1</span>
+          <span>v0.9.0</span>
           <span>lokal</span>
           <span>faster-whisper int8</span>
           <span>FastAPI :8787</span>
         </div>
         <h1 id="hero-title">Suara kamu jadi teks, langsung di layar.</h1>
-        <p class="lede">Mic dan audio browser ditangkap bareng, lalu diubah jadi subtitle di komputer sendiri. Nggak perlu server, nggak ada watermark, nggak ada data yang keluar.</p>
+        <p class="lede">Mic dan audio browser ditangkap bareng, lalu diubah jadi subtitle di komputer sendiri. Nggak ada server saat live, nggak ada watermark. Aktivasi sekali lewat internet; audio dan teks tetap nggak pernah keluar.</p>
         <div class="actions">
           <a class="btn btn-solid" href="#cara">Lihat cara pasang</a>
           <a class="btn btn-line" href="#fitur">Jelajahi fitur</a>
         </div>
-        <p class="fineprint">Windows · jalan offline setelah install · OBS, Streamlabs, TikTok Live Studio</p>
+        <p class="fineprint">Windows · offline penuh setelah aktivasi sekali · OBS, Streamlabs, TikTok Live Studio</p>
         <div class="hero-stats" aria-label="Ringkasan singkat">
           <div><b>100%</b><span>proses di komputer sendiri</span></div>
           <div><b>2</b><span>mic + speaker sekaligus</span></div>
@@ -221,7 +221,7 @@
           <thead><tr><th>Aspek</th><th>SubKata</th><th>Caption cloud</th><th>Plugin pihak ketiga</th></tr></thead>
           <tbody>
             <tr><td>Tempat proses</td><td>Di komputer kamu</td><td>Di server penyedia</td><td>Bisa lokal atau tergantung plugin</td></tr>
-            <tr><td>Internet saat live</td><td>Tidak perlu setelah install</td><td>Wajib</td><td>Tergantung implementasi</td></tr>
+            <tr><td>Internet saat live</td><td>Tidak perlu setelah aktivasi sekali</td><td>Wajib</td><td>Tergantung implementasi</td></tr>
             <tr><td>Sumber audio</td><td>Mic + browser bareng</td><td>Biasanya upload/satu sumber</td><td>Tergantung plugin</td></tr>
             <tr><td>Watermark</td><td>Tidak ada</td><td>Sering ada di paket gratis</td><td>Tergantung lisensi</td></tr>
             <tr><td>Hotkey saat game fokus</td><td>Ada, via RegisterHotKey Win32</td><td>Jarang</td><td>Tergantung plugin</td></tr>
@@ -237,7 +237,7 @@
         <p>Install sekali. Setelah itu panel dan overlay jalan dari localhost saja.</p>
       </div>
       <ol class="steps">
-        <li><span class="step-no">1</span><div><h3>Jalankan start.bat</h3><p>Dependensi dan model Whisper diunduh sekali saat install pertama. Setelah itu aplikasi bisa dipakai tanpa internet. Kalau port 8787 dipakai server lama, start.bat akan berhenti dengan pesan jelas.</p></div></li>
+        <li><span class="step-no">1</span><div><h3>Jalankan start.bat, lalu masukkan key</h3><p>Dependensi dan model Whisper diunduh sekali saat install pertama. Panel akan minta key lisensi — aktivasi butuh internet sekali, lalu verifikasi jalan offline. Kalau port 8787 dipakai server lama, start.bat akan berhenti dengan pesan jelas.</p></div></li>
         <li><span class="step-no">2</span><div><h3>Buka panel di 127.0.0.1:8787</h3><p>Pilih sumber audio, bahasa sumber, bahasa tujuan, gaya, dan hotkey dari satu halaman. Klik <b>Test realtime</b> buat lihat hasilnya sebelum siaran.</p></div></li>
         <li><span class="step-no">3</span><div><h3>Tambah Browser Source di OBS</h3><p>Isi URL dengan <code>http://127.0.0.1:8787/overlay</code>, biarkan background transparan, dan ukuran 1920×1080. Selesai.</p></div></li>
       </ol>
@@ -250,6 +250,7 @@
         <p>Riwayat singkat dari fondasi sampai versi yang sekarang dipakai.</p>
       </div>
       <ol class="release-list">
+        <li><span>v0.9.0</span><p>Lisensi 1 key = 1 perangkat: aktivasi online sekali, lalu verifikasi offline memakai tanda tangan Ed25519 + sidik jari perangkat tersegel DPAPI.</p></li>
         <li><span>v0.8.1</span><p>Kartu pad Stream Desk lebar tetap, jadi kartu pertama nggak melebar penuh saat baru ada 1 pad.</p></li>
         <li><span>v0.8.0</span><p>Slot pad kosong lebih ringkas, ikon SK + nomor otomatis, unggah ikon PNG/GIF lokal, dan daftar hotkey kosong benar-benar dihormati.</p></li>
         <li><span>v0.7.0</span><p>Stream Pad dengan ikon jendela konsisten, aksi buka aplikasi/URL/tekan tombol, field target, dan repo publik berlisensi komersial.</p></li>
@@ -297,6 +298,18 @@
           <summary>Boleh dipakai untuk konten berbayar?</summary>
           <p>Boleh. Lisensi komersial mengizinkan penggunaan untuk konten berbayar, klien, dan organisasi. Yang tidak boleh: menjual ulang, menyublicensasikan, atau menjadikannya SaaS tanpa izin tertulis.</p>
         </details>
+        <details>
+          <summary>Berapa perangkat yang boleh memakai satu key?</summary>
+          <p>Satu. Satu key hanya terikat ke satu perangkat. Aktivasi pertama yang menang; key yang sama boleh dipakai ulang di perangkat itu kalau fingerprint masih cocok, tapi tidak bisa dipindah ke PC lain tanpa reset manual.</p>
+        </details>
+        <details>
+          <summary>Apakah live tetap offline setelah aktivasi?</summary>
+          <p>Ya. Internet hanya dipakai sekali saat aktivasi. Setelah itu tanda tangan lisensi dan sidik jari perangkat diverifikasi lokal. Tidak ada grace period, dan overlay sengaja tanpa teks status supaya tetap transparan.</p>
+        </details>
+        <details>
+          <summary>Data apa yang dikirim ke server aktivasi?</summary>
+          <p>Hanya key lisensi dan hash dari nomor seri volume, CPU, MAC, dan/atau UUID BIOS. Audio, teks subtitle, dan serial mentah tidak pernah dikirim. File lisensi lokal disegel DPAPI ke mesin/akun Windows kamu.</p>
+        </details>
       </div>
     </section>
 
@@ -307,9 +320,9 @@
 
     <section class="cta wrap" id="lisensi" aria-labelledby="lisensi-title">
       <div>
-        <p class="version-line">Versi terbaru · v0.8.1 · lokal · lisensi komersial</p>
+        <p class="version-line">Versi terbaru · v0.9.0 · lokal · lisensi komersial</p>
         <h2 id="lisensi-title">Mau dipakai buat siaran berbayar? Boleh.</h2>
-        <p>Lisensi komersial SubKata mengizinkan penggunaan untuk konten berbayar, klien, dan organisasi. Yang nggak boleh: menjual ulang atau menyublicensasikan perangkat lunaknya.</p>
+        <p>Lisensi komersial SubKata mengizinkan penggunaan untuk konten berbayar, klien, dan organisasi. Satu key untuk satu perangkat, aktivasi sekali, lalu offline penuh. Yang nggak boleh: menjual ulang atau menyublicensasikan perangkat lunaknya.</p>
       </div>
       <div class="actions">
         <a class="btn btn-solid" href="https://github.com/Rizqy666/subKata">Ambil versi terbaru</a>

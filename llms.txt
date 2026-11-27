@@ -1,18 +1,19 @@
 # SubKata
 
-> Subtitle realtime 100% lokal untuk OBS, Streamlabs, dan TikTok Live Studio. Mic dan audio browser ditangkap bareng, lalu diubah jadi teks di komputer sendiri tanpa server atau watermark.
+> Subtitle realtime 100% lokal untuk OBS, Streamlabs, dan TikTok Live Studio. Mic dan audio browser ditangkap bareng, lalu diubah jadi teks di komputer sendiri tanpa server saat live dan tanpa watermark. Aktivasi lisensi dilakukan sekali.
 
 - Situs resmi: https://rizqy666.github.io/
 - Repo source: https://github.com/Rizqy666/subKata
 - Lisensi: https://github.com/Rizqy666/subKata/blob/main/LICENSE
 - Riwayat versi: https://github.com/Rizqy666/subKata/blob/main/CHANGELOG.md
-- Versi terbaru: v0.8.1
+- Versi terbaru: v0.9.0
 
 ## Cara pakai singkat
 
 1. Jalankan `start.bat` sekali untuk install dependensi dan unduh model.
-2. Buka panel lokal di `http://127.0.0.1:8787`.
-3. Di OBS/Streamlabs/TikTok Live Studio, tambah Browser Source dengan URL `http://127.0.0.1:8787/overlay`, background transparan, 1920x1080.
+2. Masukkan key lisensi di panel; aktivasi butuh internet sekali, lalu verifikasi offline.
+3. Buka panel lokal di `http://127.0.0.1:8787`.
+4. Di OBS/Streamlabs/TikTok Live Studio, tambah Browser Source dengan URL `http://127.0.0.1:8787/overlay`, background transparan, 1920x1080.
 
 ## Fitur utama
 
@@ -32,3 +33,4 @@
 - Profil model: tiny, base, small, medium; medium berat untuk RAM 8 GB.
 - Tidak menjanjikan akurasi 100%; kualitas sangat dipengaruhi mic dan kondisi audio.
 - Lisensi komersial mengizinkan penggunaan komersial, tetapi menjual ulang/SaaS membutuhkan izin tertulis.
+- Satu key hanya untuk satu perangkat; tanpa grace period offline.
