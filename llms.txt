@@ -6,7 +6,7 @@
 - Repo source: https://github.com/Rizqy666/subKata
 - Lisensi: https://github.com/Rizqy666/subKata/blob/main/LICENSE
 - Riwayat versi: https://github.com/Rizqy666/subKata/blob/main/CHANGELOG.md
-- Versi terbaru: v0.9.0
+- Versi terbaru: v0.9.2
 
 ## Cara pakai singkat
 
@@ -22,7 +22,7 @@
 - Fallback ke teks sumber plus satu peringatan bila model NLLB belum tersedia.
 - Reaksi emoji opsional dan penanda `♪ Musik ♪` saat hanya ada musik.
 - 19 preset tampilan dan 18 efek animasi.
-- Stream Desk: hingga 24 pad, 9 per halaman, hotkey global Win32, aksi test/toggle/music/reset/clear/looks/sound/launch/url/keys.
+- Stream Pad: hingga 24 pad, 9 per halaman, hotkey global Win32, aksi test/toggle/music/reset/clear/looks/sound/launch/url/keys.
 - Ikon pad SK + nomor urut secara default; ikon PNG/GIF khusus bisa diunggah lokal.
 - Rekam audio `.wav` dan ekspor `.srt`/`.txt` sinkron.
 - Panel satu halaman; tanpa scroll halaman, daftar efek scroll di kotaknya sendiri.
